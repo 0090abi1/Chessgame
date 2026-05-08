@@ -1,0 +1,355 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+}
+
+/* Background */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-image: url("images/BG.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  font-family: Arial, sans-serif;
+  position: relative;
+}
+
+/* dark overlay */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 0;
+}
+
+/* ♟️ BOARD (hidden initially safe) */
+#board {
+  width: 600px;
+  height: 600px;
+
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+
+  border-radius: 10px;
+  overflow: hidden;
+
+  position: relative;
+  z-index: 1;
+
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+
+  transition: all 0.4s ease;
+}
+
+/* board visible */
+#board.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/*  chess colors (FIXED) */
+.white {
+  background-color: #f0d9b5;
+}
+
+.black {
+  background-color: #b58863;
+}
+
+/* ♟️ PIECES */
+.piece {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+
+  cursor: grab;
+  user-select: none;
+
+  margin: auto;
+  transition: transform 0.15s ease;
+}
+
+.piece:active {
+  transform: scale(1.1);
+  cursor: grabbing;
+}
+
+/* 🎵 MUSIC BUTTON */
+#musicBtn {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+
+  padding: 10px 14px;
+
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  cursor: pointer;
+  z-index: 9999;
+
+  transition: 0.2s ease;
+}
+
+#musicBtn:hover {
+  background: rgba(200, 161, 101, 0.35);
+  transform: scale(1.05);
+}
+
+#menuBar {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 4px 6px;
+  width: fit-content;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+
+  backdrop-filter: blur(8px);
+
+  height: 300px;              /* COLLAPSED HEIGHT */
+  overflow: hidden;
+
+  transition: all 0.3s ease;
+}
+
+/* AFTER START (expanded) */
+#menuBar.active {
+  height: 450px;             /*  EXPANDED HEIGHT */
+}
+
+
+.scoreboard {
+  font-size: 18px;
+  color: #ffffff;
+  margin: 12px auto;
+
+  /* center alignment */
+  display: block;
+  text-align: center;
+
+  /* transparent background */
+  background: transparent;
+
+  /* spacing */
+  padding: 10px 16px;
+
+  /* optional styling (still looks nice on transparent bg) */
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+ 
+
+  /* smooth effect */
+  transition: transform 0.2s ease;
+}
+
+.scoreboard:hover {
+  transform: translateY(-2px);
+}
+
+/* center container helper (important if parent isn't centered) */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* controls hidden initially */
+#gameControls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+
+  transition: all 0.3s ease;
+
+  align-items: flex-start;
+}
+
+/* show controls after start */
+#menuBar.active #gameControls {
+  opacity: 1;   
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* START BUTTON */
+#startBtn {
+ padding: 20px 29px;
+  font-size: 18px;
+  line-height: 1;
+
+  background: rgba(255, 255, 255, 0.08); /* transparent */
+  color: white;
+
+  margin: 0;
+
+  flex-shrink: 0;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#startBtn:hover {
+  background: rgba(25, 248, 133, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transform: scale(1.05);
+}
+
+#restartBtn {
+  padding: 20px 35px;
+  border-radius: 8px;
+
+  background: rgba(255, 255, 255, 0.08); /* transparent */
+  color: white;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#restartBtn:hover {
+  background: rgba(235, 63, 63, 0.15);
+  transform: scale(1.05);
+}
+
+#End {
+  padding: 20px 45px;
+  border-radius: 8px;
+
+  background: rgba(255, 255, 255, 0.08); /* transparent */
+  color: white;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#End:hover {
+  background: rgba(235, 63, 63, 0.15);
+  transform: scale(1.05);
+}
+
+#menuPhoto {
+  width: 155px;
+  height: 200px;
+  margin: 0;
+  display: block;
+
+  object-fit: cover;
+
+  flex-shrink: 0; 
+
+  
+  margin: 0;
+}
+
+.highlight-move {
+  background-color: rgba(50, 50, 54, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#gameStatus {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  font-size: 32px;
+  font-weight: bold;
+
+  color: white;
+  background: rgba(0,0,0,0.6);
+
+  padding: 15px 25px;
+  border-radius: 10px;
+
+  display: none;
+  z-index: 9999;
+}
+
+
+.promotion-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.hidden {
+  display: none;
+}
+
+.promotion-box {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  display: flex;
+  gap: 15px;
+}
+
+.promotion-box button {
+  font-size: 50px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.promotion-box button:hover {
+  transform: scale(1.2);
+}

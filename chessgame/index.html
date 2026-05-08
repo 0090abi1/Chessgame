@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CHESTY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<audio id="bg-music" autoplay loop>
+  <source src="music/background.mp3" type="audio/mp3">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">
+  ▶ Play Drake
+</button>
+
+<audio id="bg-music" loop>
+  <source src="music/background.mp3" type="audio/mp3">
+</audio>
+
+<div id="menuBar">
+  <button id="startBtn" onclick="startGame()">Start Game</button>
+  <img src="images/abc.jpg" id="menuPhoto" alt="menu image">
+  <div id="gameControls">
+    <div class="scoreboard">
+      <div>White: <span id="whiteScore">0</span></div>
+      <div>Black: <span id="blackScore">0</span></div>
+    </div>
+    <button id="restartBtn" onclick="restartGame()">
+      Restart Game
+    </button>
+    <button id="End" onclick="endGame()">
+      End Game
+    </button>
+    </div>
+</div>
+
+
+<div id="gameStatus"></div>
+
+<div id="board"></div>
+<div id="promotionModal" class="promotion-modal hidden">
+  <div class="promotion-box">
+    <button onclick="promotePawn('q')">♕</button>
+    <button onclick="promotePawn('r')">♖</button>
+    <button onclick="promotePawn('b')">♗</button>
+    <button onclick="promotePawn('n')">♘</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
